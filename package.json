@@ -30,7 +30,7 @@
   "packageManager": "pnpm@12.16.1",
   "type": "module",
   "devDependencies": {
-    "nx": "24.0.6",
+    "nx": "24.0.7",
     "prettier": "^3.10.1"
   }
 }
