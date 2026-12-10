@@ -5,7 +5,7 @@ runs:
   using: composite
   steps:
     # installs the toolchain pinned in mise.toml (tool installs are cached by the action)
-    - uses: jdx/mise-action@v4
+    - uses: jdx/mise-action@v5
 
     - name: resolve cache paths
       id: paths
