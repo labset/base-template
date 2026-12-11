@@ -13,7 +13,7 @@ fi
 # v3 kits need exactly one workload kit plus any mixins; the built-in "claude"
 # agent is not a v3 kit, so it cannot fill that role. Docker's published Claude
 # workload kit does, pinned to a tag.
-claude_kit="docker.io/docker/sbx-kit-claude:2.1.316"
+claude_kit="docker.io/sbx/claude:latest"
 
 exec sbx run "$claude_kit" --name "$name" \
   --kit ./.sandbox/mise \
