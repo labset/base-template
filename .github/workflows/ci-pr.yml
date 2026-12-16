@@ -1,11 +1,11 @@
-name: pr-build
+name: ci-pr
 
 on:
   pull_request:
     branches: [main]
 
 concurrency:
-  group: pr-build-${{ github.ref }}
+  group: ci-pr-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:

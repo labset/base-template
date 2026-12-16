@@ -77,5 +77,5 @@ See [`.sandbox/README.md`](.sandbox/README.md) for how the kits work, changing t
 
 ## CI
 
-- **pr-build**: on pull requests to `main`, checks formatting and runs `pnpm affected`.
-- **main-build**: on every push to `main`, full verification.
+- **ci-pr**: on pull requests to `main`, checks formatting and runs `pnpm affected`.
+- **ci-main**: on every push to `main`, full verification.

@@ -1,4 +1,4 @@
-name: main-build
+name: ci-main
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
 
 # don't cancel: every commit on main gets a full verification
 concurrency:
-  group: main-build
+  group: ci-main
   cancel-in-progress: false
 
 permissions:

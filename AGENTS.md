@@ -27,11 +27,12 @@ The base image sets `GOPATH=/go`, which isn't writable, and a kit can't override
 
 ### Git and GitHub
 
-Use HTTPS for all GitHub operations. Do not change the `origin` remote.
+Use HTTPS for all GitHub operations. Do not change the `origin` remote. Derive the repository from `gh` rather than hardcoding it, so these commands work in any repo created from this template:
 
 ```bash
-git push -u https://github.com/labset/base-template.git <branch>
-gh pr create --repo labset/base-template --base main --head <branch>
+repo="$(gh repo view --json nameWithOwner -q .nameWithOwner)"
+git push -u "https://github.com/$repo.git" <branch>
+gh pr create --repo "$repo" --base main --head <branch>
 ```
 
 ## Commits and pull requests
