@@ -1,33 +1,19 @@
 # AGENTS.md
 
-Monorepo of Go services and TypeScript surfaces, orchestrated with Nx and pnpm, with the toolchain pinned by mise. Setup is in [README.md](README.md).
+Nx + pnpm monorepo for Go services and TypeScript surfaces, with tools pinned in `mise.toml`. Setup is in [README.md](README.md).
 
-## Toolchain
+## Tasks
 
-- Tool versions are pinned in `mise.toml`. Install them with `mise install`, then `pnpm install`.
-- Run tasks through Nx from the root: `pnpm dev`, `pnpm lint`, `pnpm test`, `pnpm build`.
-- The task graph is defined in `nx.json`: `lint`, `test` and `build` depend on `generate` and on their dependencies' `build` (`^build`), so workspace packages are consumed built, as they would be from a registry. Don't run `generate` separately, Nx runs it first.
-- `dev` targets are marked `continuous` in `nx.json`, so `pnpm dev` starts all of them at once rather than filling the parallel slots with tasks that never finish. Keep any new long-running target continuous.
-- `pnpm affected` runs `lint`, `build` and `test` for projects changed since `origin/main`. CI runs this on pull requests, along with `pnpm format:check`, so run both before pushing.
+- Run tasks from the root through Nx: `pnpm dev`, `pnpm lint`, `pnpm test`, `pnpm build`.
+- Don't run `generate` yourself: `build`, `lint`, `test` and `dev` run it first, along with their dependencies' `build` (see `nx.json`).
+- Mark any new long-running target `continuous` in `nx.json`.
+- Before pushing, run `pnpm format:check` and `pnpm affected`, as CI does.
 
-## Working in a sandbox
+## Sandbox
 
-Agents run in a [Docker Sandbox](https://docs.docker.com/ai/sandboxes/) that the user starts from the host with `.sandbox/run.sh` (see [.sandbox/README.md](.sandbox/README.md)).
-
-### Go cache
-
-The base image sets `GOPATH=/go`, which isn't writable, and a kit can't override it. The mise kit exports `GOPATH=/home/agent/go` on startup. If Go still fails to create its cache, run `export GOPATH=$HOME/go` first.
-
-### Network access
-
-- Outbound traffic is default-deny. The allowed hosts live in `.sandbox/network-policy/network-policy.yaml`, so widening access is a reviewed change to that file, not an ad-hoc workaround.
-- A blocked request returns HTTP 403 with an explanation in the body. Read it, then check `sbx policy log`.
-- Agents cannot approve their own access. Ask the user to approve on the host (`sbx policy approval ls`, then `sbx policy approval respond`), or to run `sbx policy allow network <domain>`.
-- A sandbox keeps the kits it was created with. After editing the network policy, ask the user to create a new sandbox with `.sandbox/run.sh <new-name>`.
-
-### Git and GitHub
-
-Use HTTPS for all GitHub operations. Do not change the `origin` remote. Derive the repository from `gh` rather than hardcoding it, so these commands work in any repo created from this template:
+- If Go can't create its cache, run `export GOPATH=$HOME/go`.
+- Outbound network is default-deny; allowed hosts are in `.sandbox/network-policy/network-policy.yaml`. You can't approve your own access: ask the user to approve on the host, or propose a change to that file (it takes effect in a new sandbox).
+- Use HTTPS for GitHub and don't change `origin`. Derive the repo rather than hardcoding it:
 
 ```bash
 repo="$(gh repo view --json nameWithOwner -q .nameWithOwner)"
@@ -35,9 +21,8 @@ git push -u "https://github.com/$repo.git" <branch>
 gh pr create --repo "$repo" --base main --head <branch>
 ```
 
-## Commits and pull requests
+## Commits
 
-- Work on a feature branch, never directly on `main`.
-- Keep commit messages short and lowercase, in the imperative (for example `add sandbox network policy kit`).
-- Commit and push only when asked.
-- Do not run `pnpm sign`. The author signs commits outside the sandbox.
+- Work on a feature branch, never on `main`. Commit and push only when asked.
+- Short, lowercase, imperative messages (e.g. `add sandbox network policy kit`).
+- Don't run `pnpm sign`; the author signs commits outside the sandbox.
