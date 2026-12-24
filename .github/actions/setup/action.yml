@@ -4,8 +4,7 @@ description: Install the pinned toolchain and workspace dependencies, with cachi
 runs:
   using: composite
   steps:
-    # load mise.ci.toml for the rest of the job, so mise installs and resolves
-    # only the tools CI needs
+    # use mise.ci.toml
     - shell: bash
       run: echo "MISE_ENV=ci" >> "$GITHUB_ENV"
 
