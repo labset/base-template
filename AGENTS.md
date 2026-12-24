@@ -8,6 +8,7 @@ Nx + pnpm monorepo for Go services and TypeScript surfaces, with tools pinned in
 - Don't run `generate` yourself: `build`, `lint`, `test` and `dev` run it first, along with their dependencies' `build` (see `nx.json`).
 - Mark any new long-running target `continuous` in `nx.json`.
 - Before pushing, run `pnpm format:check` and `pnpm affected`, as CI does.
+- CI installs only the tools listed in `mise.ci.toml`. When you add a tool to `mise.toml` that a CI task needs, add it there too.
 
 ## Sandbox
 

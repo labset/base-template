@@ -1,0 +1,6 @@
+# Loaded on top of mise.toml when MISE_ENV=ci (set by .github/actions/setup).
+# Replaces enable_tools so CI installs only the tools its tasks use; versions
+# still come from mise.toml. go is here for the setup action's Go cache. Add a
+# tool when a project's generate, lint, build or test starts using it.
+[settings]
+enable_tools = ["go", "node", "pnpm"]
