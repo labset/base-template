@@ -1,0 +1,3 @@
+# tools installed in ci (MISE_ENV=ci), versions from mise.toml
+[settings]
+enable_tools = ["go", "node", "pnpm"]

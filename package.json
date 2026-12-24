@@ -2,7 +2,6 @@
   "name": "@labset/base-template",
   "version": "1.0.0",
   "description": "Labset Base Template",
-  "main": "index.js",
   "scripts": {
     "dev": "nx run-many -t dev",
     "lint": "nx run-many -t lint",

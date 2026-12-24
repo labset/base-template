@@ -4,6 +4,10 @@ description: Install the pinned toolchain and workspace dependencies, with cachi
 runs:
   using: composite
   steps:
+    # use mise.ci.toml
+    - shell: bash
+      run: echo "MISE_ENV=ci" >> "$GITHUB_ENV"
+
     # installs the toolchain pinned in mise.toml (tool installs are cached by the action)
     - uses: jdx/mise-action@v5
 
